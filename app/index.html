@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mahlzeit">
+<meta name="theme-color" content="#1f6f50">
+<title>Mahlzeit erfassen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mahlzeit erfassen</h1>
+  <button id="btnEinstellungen" class="icon" aria-label="Einstellungen">⚙︎</button>
+</header>
+
+<main>
+  <section id="einstellungen" class="karte" hidden>
+    <h2>Einstellungen</h2>
+    <label>Gemini-API-Schlüssel
+      <input id="schluessel" type="password" autocomplete="off" placeholder="AIza…">
+    </label>
+    <p class="klein">Wird nur auf diesem Gerät gespeichert (Browser-Speicher) und nur an Google gesendet.</p>
+    <label>KI-Modell
+      <select id="modell"><option value="">– erst Modelle laden –</option></select>
+    </label>
+    <div class="reihe">
+      <button id="btnModelle">Modelle laden</button>
+      <button id="btnSpeichern" class="primaer">Speichern</button>
+    </div>
+    <label class="check"><input type="checkbox" id="zweiterSchritt" checked>
+      KI wählt zusätzlich den passenden BLS-Eintrag (2. Anfrage, genauer)</label>
+  </section>
+
+  <section class="karte">
+    <label class="fotoknopf">
+      <input id="foto" type="file" accept="image/*" capture="environment" hidden>
+      <span id="fotoText">📷 Foto aufnehmen oder wählen</span>
+    </label>
+    <img id="vorschau" alt="" hidden>
+    <button id="btnAnalyse" class="primaer breit" disabled>Analysieren</button>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="ergebnis" hidden>
+    <div id="positionen"></div>
+    <button id="btnHinzu" class="breit">+ Komponente von Hand hinzufügen</button>
+
+    <div class="karte">
+      <h2>Summe der Mahlzeit</h2>
+      <table id="summe"></table>
+      <p class="klein" id="quelle"></p>
+    </div>
+
+    <div class="karte">
+      <h2>Prüfprotokoll</h2>
+      <p class="klein">Korrigiere Lebensmittel und Gramm. Hast du eine Komponente gewogen, setz den Haken „gewogen“ –
+        dann fließt sie in die Genauigkeitsauswertung ein.</p>
+      <button id="btnProtokoll" class="primaer breit">Im Prüfprotokoll speichern</button>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>Auswertung bisher</h2>
+    <div id="auswertung" class="klein">Noch keine Einträge.</div>
+    <div class="reihe">
+      <button id="btnExport">Protokoll exportieren</button>
+      <button id="btnLeeren" class="gefahr">Protokoll löschen</button>
+    </div>
+  </section>
+</main>
+
+<template id="tplPosition">
+  <div class="karte position">
+    <div class="kopf">
+      <div>
+        <div class="ki"></div>
+        <div class="klein kiinfo"></div>
+      </div>
+      <button class="icon entfernen" aria-label="Entfernen">✕</button>
+    </div>
+    <div class="reihe">
+      <label class="gramm">Gramm <input type="number" inputmode="decimal" min="0" step="1"></label>
+      <label class="check"><input type="checkbox" class="gewogen"> gewogen</label>
+    </div>
+    <label>BLS-Lebensmittel <select class="auswahl"></select></label>
+    <input class="suche" type="search" placeholder="Anderes Lebensmittel suchen …">
+    <div class="treffer"></div>
+    <div class="mini"></div>
+    <details class="details"><summary>Werte je 100 g mit Herkunft</summary><table class="je100"></table></details>
+  </div>
+</template>
+
+<script src="logik.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
